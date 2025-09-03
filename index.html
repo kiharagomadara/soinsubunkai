@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        
+
+        function mondaiseisei(a){
+            if(a==1){
+                seikai=0;
+                score=1n;
+                document.getElementById("seikais").textContent="正解数:";
+                document.getElementById("score").textContent="スコア:";
+                
+            }
+            const sosuu=[2n,3n,5n,7n,1093n,3511n];
+            var nan=document.getElementById("nan").value;
+            var randn=Math.floor(Math.random()*nan+1);
+
+            ransu=1n;
+            for(var i=0;i<randn;i++){
+            var rand2=Math.floor(Math.random()*6);
+
+                ransu*=sosuu[rand2];
+            }
+
+            
+            N=BigInt(ransu);
+            document.getElementById("mondai").textContent=ransu;
+        }
+
+        function hantei(n){
+            soi=BigInt(n);
+            if(N%soi==0n){
+            N/=soi;
+            score*=BigInt(n);
+            document.getElementById("score").textContent="スコア:"+score;
+            document.getElementById("mondai").textContent=N;
+            document.getElementById("sei").innerHTML="<br>";
+            if(N==1n){
+                seikai++;
+                document.getElementById("seikais").textContent="正解数:"+seikai;
+                mondaiseisei(0);
+            }
+        
+            }else if(document.getElementById("mondai").textContent!=1||document.getElementById("mondai").textContent=="スタートおしてね"){
+            
+            document.getElementById("sei").innerHTML="残念！<br>";
+            
+            }
+        }
+    </script>
+</head>
+<body>
+    <p id="mondai">スタートおしてね</p><br>
+    <p id="sei"><br></p>
+    <button onclick="hantei(2)">2</button>
+    <button onclick="hantei(3)">3</button>
+    <button onclick="hantei(5)">5</button>
+    <button onclick="hantei(7)">7</button>
+    <button onclick="hantei(1093)">1093</button>
+    <button onclick="hantei(3511)">3511</button><br>
+
+    <button onclick="mondaiseisei(1)">スタート</button><br>
+    <p>難易度:<input type="text" id="nan" value="6" placeholder="難易度(大きいほどムズイ)"></p>
+    
+    <p id="seikais">正解数:</p>
+    <p id="score">スコア:</p>
+<h1>
+</h1>
+</body>
+</html>
